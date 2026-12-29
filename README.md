@@ -46,6 +46,10 @@ import {
 
 getDirection('ar-EG'); // "rtl"
 getDirection('en-US'); // "ltr"
+getDirection('ckb'); // "rtl"
+getDirection('dv'); // "rtl"
+getDirection('az-Arab'); // "rtl"
+getDirection('ar-Latn'); // "ltr"
 
 formatArabicCurrency(1250.5, 'EGP'); // "١٬٢٥٠٫٥٠ ج.م.‏" or "1,250.50 ج.م."
 formatArabicCurrency(1250.5, 'SAR', { locale: 'ar-SA', easternDigits: true });

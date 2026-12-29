@@ -21,6 +21,26 @@ describe('direction helpers', () => {
     expect(isRtlLocale('en')).toBe(false);
   });
 
+  it.each(['dv', 'dv-MV', 'ckb', 'ckb-IQ', 'he'])('defaults %s to RTL', (locale) => {
+    expect(getDirection(locale)).toBe('rtl');
+  });
+
+  it.each([
+    ['az-Arab', 'rtl'],
+    ['en-Hebr-US', 'rtl'],
+    ['und-Thaa', 'rtl'],
+    ['nqo-Nkoo', 'rtl'],
+    ['ar-Latn', 'ltr'],
+    ['ku-Cyrl', 'ltr'],
+    [' AR_lAtN_EG ', 'ltr'],
+    ['en-u-nu-arab', 'ltr'],
+    ['ar-x-latn', 'rtl'],
+    ['x-Arab', 'ltr'],
+  ])('uses the script position in %s', (locale, direction) => {
+    expect(getDirection(locale)).toBe(direction);
+    expect(isRtlLocale(locale)).toBe(direction === 'rtl');
+  });
+
   it('generates logical spacing/alignment utility classes', () => {
     expect(rtlLogicalClass({ start: 'ps-4', end: 'pe-2', text: 'text-start' })).toBe(
       'ps-4 pe-2 text-start',
